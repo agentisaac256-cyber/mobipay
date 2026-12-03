@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign in — Mobipay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <aside class="auth-brand">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">M</span>
+        <span class="logo-text">Mobipay</span>
+      </a>
+      <div class="brand-content">
+        <h1>Welcome back to smarter savings & payments</h1>
+        <p>Sign in to manage your wallet, group contributions, and transfers across Uganda.</p>
+        <ul class="brand-points">
+          <li><span>✓</span> Personal & group wallets</li>
+          <li><span>✓</span> MTN, Airtel & banks</li>
+          <li><span>✓</span> Clear statements for SACCOs</li>
+        </ul>
+      </div>
+      <p class="brand-footer">© 2026 Mobipay · Made for Uganda</p>
+    </aside>
+
+    <div class="auth-form-wrap">
+      <div class="auth-card">
+        <h2>Sign in</h2>
+        <p class="sub">Enter your phone or email to access your dashboard.</p>
+
+        <div class="form-error" id="formError"></div>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label for="identifier">Phone number or email</label>
+            <input type="text" id="identifier" name="identifier" placeholder="+256 7XX XXX XXX or email" required autocomplete="username" />
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Your password" required autocomplete="current-password" />
+          </div>
+          <div class="form-check" style="justify-content: space-between; margin-bottom: 1.25rem;">
+            <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;">
+              <input type="checkbox" name="remember" /> Remember me
+            </label>
+            <a href="#" style="color:var(--accent);font-weight:600;font-size:0.9rem;">Forgot password?</a>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Sign in</button>
+        </form>
+
+        <p class="auth-switch">
+          Don’t have an account? <a href="register.html">Create one free</a>
+        </p>
+      </div>
+    </div>
+  </div>
+  <script src="js/auth.js"></script>
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      MobipayAuth.login({
+        identifier: document.getElementById("identifier").value.trim(),
+        password: document.getElementById("password").value,
+        errorEl: document.getElementById("formError")
+      });
+    });
+  </script>
+</body>
+</html>

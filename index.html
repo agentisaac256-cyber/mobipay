@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mobipay — Easy Payments for Ugandans, SACCOs & Savings Groups</title>
+  <meta name="description" content="Mobipay makes mobile money, bank transfers and group savings simple for individuals, SACCOs and savings groups across Uganda." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Nav -->
+  <header class="header" id="header">
+    <div class="container nav">
+      <a href="#" class="logo">
+        <span class="logo-mark">M</span>
+        <span class="logo-text">Mobipay</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#features">Features</a>
+        <a href="#groups">SACCOs & Groups</a>
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-ghost">Sign in</a>
+        <a href="register.html" class="btn btn-primary">Get started</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="badge">
+          <span class="dot"></span>
+          Built for Uganda · MTN & Airtel · Banks
+        </div>
+        <h1>
+          Payments that work<br />
+          for <span class="accent">you</span> and your<br />
+          <span class="accent">group</span>
+        </h1>
+        <p class="lead">
+          Mobipay makes mobile money, bank transfers and savings simple —
+          whether you’re sending money to family, collecting contributions for your SACCO,
+          or running a savings group.
+        </p>
+        <div class="hero-cta">
+          <a href="register.html" class="btn btn-primary btn-lg">Open free account</a>
+          <a href="#how" class="btn btn-outline btn-lg">See how it works</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <strong>0 UGX</strong>
+            <span>setup fees</span>
+          </div>
+          <div class="stat">
+            <strong>MTN + Airtel</strong>
+            <span>full support</span>
+          </div>
+          <div class="stat">
+            <strong>SACCOs</strong>
+            <span>group wallets</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="phone-card">
+          <div class="phone-header">
+            <span class="phone-logo">Mobipay</span>
+            <span class="balance-label">Available balance</span>
+            <span class="balance">UGX 1,250,000</span>
+          </div>
+          <div class="phone-actions">
+            <button class="action-chip">Send</button>
+            <button class="action-chip">Receive</button>
+            <button class="action-chip">Airtime</button>
+            <button class="action-chip">Group</button>
+          </div>
+          <div class="tx-list">
+            <div class="tx">
+              <div class="tx-icon in">↓</div>
+              <div class="tx-info">
+                <strong>Contribution — Kampala SACCO</strong>
+                <span>Today · 09:42</span>
+              </div>
+              <span class="tx-amt positive">+45,000</span>
+            </div>
+            <div class="tx">
+              <div class="tx-icon out">↑</div>
+              <div class="tx-info">
+                <strong>Sent to Airtel · 0700…</strong>
+                <span>Yesterday</span>
+              </div>
+              <span class="tx-amt">−20,000</span>
+            </div>
+            <div class="tx">
+              <div class="tx-icon in">↓</div>
+              <div class="tx-info">
+                <strong>School fees payment link</strong>
+                <span>2 days ago</span>
+              </div>
+              <span class="tx-amt positive">+150,000</span>
+            </div>
+          </div>
+        </div>
+        <div class="float-card float-1">
+          <span class="fc-label">Group wallet</span>
+          <strong>UGX 8.4M</strong>
+          <span class="fc-sub">42 members active</span>
+        </div>
+        <div class="float-card float-2">
+          <span class="fc-label">Payment received</span>
+          <strong>UGX 75,000</strong>
+          <span class="fc-sub success">✓ Successful</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust strip -->
+  <section class="trust">
+    <div class="container trust-inner">
+      <span>Works with</span>
+      <div class="trust-logos">
+        <span class="tl">MTN MoMo</span>
+        <span class="tl">Airtel Money</span>
+        <span class="tl">26+ Banks</span>
+        <span class="tl">UMEME</span>
+        <span class="tl">NWSC</span>
+        <span class="tl">Airtime & Data</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">For everyone</p>
+        <h2>One app for personal money<br />and group savings</h2>
+        <p class="section-desc">
+          Whether you need to pay a friend, collect school fees, or manage a SACCO —
+          Mobipay keeps everything in one clear place.
+        </p>
+      </div>
+      <div class="features-grid">
+        <article class="feature-card">
+          <div class="f-icon">📱</div>
+          <h3>Send & receive MoMo</h3>
+          <p>Move money between MTN and Airtel in seconds. Instant status and clear history.</p>
+        </article>
+        <article class="feature-card">
+          <div class="f-icon">🏦</div>
+          <h3>Bank transfers</h3>
+          <p>Push funds to 26+ Ugandan banks. Verify account names before you send.</p>
+        </article>
+        <article class="feature-card">
+          <div class="f-icon">🔗</div>
+          <h3>Payment links</h3>
+          <p>Share a link for school fees, invoices or donations. No website needed.</p>
+        </article>
+        <article class="feature-card">
+          <div class="f-icon">📶</div>
+          <h3>Airtime & data</h3>
+          <p>Top up MTN or Airtel for yourself or others straight from your balance.</p>
+        </article>
+        <article class="feature-card">
+          <div class="f-icon">💡</div>
+          <h3>Bills & utilities</h3>
+          <p>Pay UMEME, NWSC and popular TV subscriptions without leaving the app.</p>
+        </article>
+        <article class="feature-card">
+          <div class="f-icon">🔐</div>
+          <h3>Secure by design</h3>
+          <p>Encrypted traffic, clear activity logs and control over who can spend group money.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Groups / SACCOs -->
+  <section class="section section-alt" id="groups">
+    <div class="container">
+      <div class="split">
+        <div class="split-content">
+          <p class="eyebrow">SACCOs & Savings groups</p>
+          <h2>Built for how Ugandans save together</h2>
+          <p>
+            Create a group wallet, invite members, collect contributions,
+            and disburse loans or shares — with full transparency for treasurers and members.
+          </p>
+          <ul class="check-list">
+            <li>Shared group balance with member contributions</li>
+            <li>Bulk collection links for monthly savings</li>
+            <li>Role-based access (chairperson, treasurer, member)</li>
+            <li>Clear statements for every contribution and payout</li>
+            <li>Export reports for meetings and audits</li>
+          </ul>
+          <a href="register.html" class="btn btn-primary">Start a group wallet</a>
+        </div>
+        <div class="split-visual">
+          <div class="group-card">
+            <div class="group-header">
+              <div class="group-avatar">KS</div>
+              <div>
+                <strong>Kampala Savings Circle</strong>
+                <span>42 members · Active</span>
+              </div>
+            </div>
+            <div class="group-balance">
+              <span>Group balance</span>
+              <strong>UGX 8,420,500</strong>
+            </div>
+            <div class="group-progress">
+              <div class="progress-bar"><div style="width:72%"></div></div>
+              <span>72% of monthly target collected</span>
+            </div>
+            <div class="member-row">
+              <span>Recent: Aisha · +25,000</span>
+              <span class="tag">Contribution</span>
+            </div>
+            <div class="member-row">
+              <span>Recent: Joseph · −150,000</span>
+              <span class="tag out">Loan disbursed</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section" id="how">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Simple steps</p>
+        <h2>How Mobipay works</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Create your account</h3>
+          <p>Sign up with your phone number. Verify once and you’re ready to go.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Add money or invite members</h3>
+          <p>Fund your wallet via MoMo or bank. Or create a group and invite your SACCO members.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Pay, collect & save</h3>
+          <p>Send money, share payment links, collect contributions and track everything in real time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="section section-alt" id="pricing">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Transparent</p>
+        <h2>Pay only when money moves</h2>
+        <p class="section-desc">No monthly fees. No surprise charges. Clear rates for individuals and groups.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <h3>Individuals</h3>
+          <p class="price-tag">From 1.5%</p>
+          <ul>
+            <li>Send & receive mobile money</li>
+            <li>Payment links</li>
+            <li>Airtime & data</li>
+            <li>Bill payments</li>
+            <li>Bank transfers</li>
+          </ul>
+          <a href="register.html" class="btn btn-outline">Get started free</a>
+        </div>
+        <div class="price-card featured">
+          <div class="popular">Popular for groups</div>
+          <h3>SACCOs & Groups</h3>
+          <p class="price-tag">Custom volume rates</p>
+          <ul>
+            <li>Everything in Individuals</li>
+            <li>Group wallets & roles</li>
+            <li>Bulk collection links</li>
+            <li>Contribution tracking</li>
+            <li>Exportable statements</li>
+            <li>Priority support</li>
+          </ul>
+          <a href="register.html" class="btn btn-primary">Talk to us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container narrow">
+      <div class="section-head">
+        <p class="eyebrow">Questions</p>
+        <h2>Frequently asked</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Is Mobipay only for businesses?</summary>
+          <p>No. Mobipay is built for individuals, families, savings groups and SACCOs across Uganda. You can use it for personal payments or manage group contributions.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Which mobile money networks are supported?</summary>
+          <p>MTN Mobile Money and Airtel Money are fully supported for collections and disbursements in Uganda. Bank transfers cover 26+ local banks.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can my SACCO use one shared wallet?</summary>
+          <p>Yes. Create a group wallet, invite members, assign roles (e.g. treasurer), collect contributions and see a clear history of every movement.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Are there monthly or setup fees?</summary>
+          <p>No monthly platform fees and no setup cost. You only pay a small percentage when a payment successfully completes. Volume discounts are available for active groups.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do payment links work?</summary>
+          <p>Create a link with a fixed or open amount, share it via WhatsApp or SMS, and customers pay with MoMo or card. You get notified when the money lands.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="cta">
+    <div class="container cta-inner">
+      <h2>Ready to make payments simpler?</h2>
+      <p>Join individuals and savings groups already using Mobipay across Uganda.</p>
+      <div class="cta-buttons">
+        <a href="register.html" class="btn btn-white btn-lg">Create free account</a>
+        <a href="https://wa.me/256779019391" class="btn btn-outline-white btn-lg" target="_blank" rel="noopener">Chat on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <span class="logo-mark">M</span>
+          <span class="logo-text">Mobipay</span>
+        </a>
+        <p>Easy mobile money, bank transfers and group savings for Ugandans.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="#features">Features</a>
+        <a href="#groups">SACCOs & Groups</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#how">How it works</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#faq">FAQ</a>
+        <a href="#">Help centre</a>
+        <a href="https://wa.me/256779019391">WhatsApp</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Mobipay. Made for Uganda.</span>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/256779019391" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.85 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
