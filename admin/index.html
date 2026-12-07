@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mobipay Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <!-- Login -->
+  <div id="loginView" class="login-wrap">
+    <div class="login-card">
+      <div class="logo"><span class="mark">M</span> Mobipay Admin</div>
+      <h1>Sign in</h1>
+      <p class="sub">Restricted area · authorised operators only</p>
+      <div class="err" id="loginErr"></div>
+      <form id="loginForm">
+        <label>Phone or email</label>
+        <input type="text" id="loginId" placeholder="+256 779 019 391 or email" required autocomplete="username" />
+        <label>Password</label>
+        <input type="password" id="loginPass" placeholder="Password" required autocomplete="current-password" />
+        <button type="submit" class="btn primary">Sign in to Admin</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- App shell -->
+  <div id="appView" class="app" hidden>
+    <aside class="sidebar">
+      <div class="brand"><span class="mark">M</span> Mobipay</div>
+      <nav>
+        <a href="#" data-view="overview" class="nav active">Overview</a>
+        <a href="#" data-view="users" class="nav">Users</a>
+        <a href="#" data-view="announcements" class="nav">Announcements</a>
+        <a href="#" data-view="settings" class="nav">Settings</a>
+        <a href="#" data-view="logs" class="nav">Admin logs</a>
+      </nav>
+      <div class="side-foot">
+        <div id="adminName" class="admin-name">—</div>
+        <button type="button" id="logoutBtn" class="btn ghost">Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="top">
+        <h2 id="pageTitle">Overview</h2>
+        <button type="button" id="refreshBtn" class="btn ghost">Refresh</button>
+      </header>
+
+      <!-- Overview -->
+      <section id="view-overview" class="view">
+        <div class="stats" id="statsGrid"></div>
+        <div class="card">
+          <h3>Recent transactions</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>User</th>
+                  <th>Type</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="recentTxBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Users -->
+      <section id="view-users" class="view" hidden>
+        <div class="toolbar">
+          <input type="search" id="userSearch" placeholder="Search phone, name, email…" />
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Phone</th>
+                  <th>Balance</th>
+                  <th>Type</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="usersBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Announcements -->
+      <section id="view-announcements" class="view" hidden>
+        <div class="card">
+          <h3>New announcement</h3>
+          <form id="annForm" class="form-grid">
+            <input type="text" id="annTitle" placeholder="Title" required />
+            <textarea id="annBody" placeholder="Message shown on user dashboard" rows="3" required></textarea>
+            <button type="submit" class="btn primary">Publish</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>All announcements</h3>
+          <div id="annList"></div>
+        </div>
+      </section>
+
+      <!-- Settings -->
+      <section id="view-settings" class="view" hidden>
+        <div class="card">
+          <h3>Fees & limits</h3>
+          <form id="settingsForm" class="form-grid two">
+            <label>Deposit fee % <input type="number" id="setDepFee" step="0.1" min="0" /></label>
+            <label>Withdraw fee % <input type="number" id="setWdFee" step="0.1" min="0" /></label>
+            <label>Min deposit (UGX) <input type="number" id="setMinDep" min="0" /></label>
+            <label>Min withdraw (UGX) <input type="number" id="setMinWd" min="0" /></label>
+            <label>Site name <input type="text" id="setSiteName" /></label>
+            <label>Maintenance mode
+              <select id="setMaint">
+                <option value="0">Off</option>
+                <option value="1">On</option>
+              </select>
+            </label>
+            <hr style="grid-column:1/-1;border:none;border-top:1px solid #e5e7eb;margin:0.5rem 0;" />
+            <h4 style="grid-column:1/-1;margin:0;">MarzPay credentials</h4>
+            <label>Base64 Auth <input type="text" id="setMarzB64" placeholder="Leave blank to keep current" /></label>
+            <label>API Key <input type="text" id="setMarzKey" /></label>
+            <label>API Secret <input type="password" id="setMarzSecret" placeholder="Leave blank to keep current" /></label>
+            <label>Base URL <input type="text" id="setMarzUrl" /></label>
+            <button type="submit" class="btn primary" style="grid-column:1/-1;">Save settings</button>
+          </form>
+          <p id="settingsMsg" class="msg"></p>
+        </div>
+      </section>
+
+      <!-- Logs -->
+      <section id="view-logs" class="view" hidden>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Action</th>
+                  <th>Target</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+              <tbody id="logsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-bg" id="modal" hidden>
+    <div class="modal">
+      <h3 id="modalTitle">Action</h3>
+      <div id="modalBody"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn ghost" id="modalCancel">Cancel</button>
+        <button type="button" class="btn primary" id="modalOk">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

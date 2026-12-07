@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Mobipay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+</head>
+<body class="dashboard-body">
+  <div class="dash-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <span class="logo-mark">M</span>
+        <span class="logo-text">Mobipay</span>
+      </div>
+      <div class="sidebar-user">
+        <div class="name" id="sidebarName">—</div>
+        <div class="meta" id="sidebarMeta">Uganda · UGX</div>
+        <div class="live-badge">LIVE MODE</div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">Overview</div>
+        <a href="#" class="nav-item active" data-view="overview"><span class="icon">◈</span> Dashboard</a>
+        <a href="#" class="nav-item" data-view="transactions"><span class="icon">⇄</span> Transactions</a>
+        <a href="#" class="nav-item" data-view="statements"><span class="icon">☰</span> Statements</a>
+
+        <div class="nav-section">Savings & Groups</div>
+        <a href="#" class="nav-item" data-view="groups"><span class="icon">◎</span> My Groups</a>
+        <a href="#" class="nav-item" data-view="contributions"><span class="icon">↓</span> Contributions</a>
+        <a href="#" class="nav-item" data-view="goals"><span class="icon">◇</span> Savings Goals</a>
+        <a href="#" class="nav-item" data-view="members"><span class="icon">☺</span> Members</a>
+
+        <div class="nav-section">Payments</div>
+        <a href="#" class="nav-item" data-view="deposit"><span class="icon">↓</span> Deposit</a>
+        <a href="#" class="nav-item" data-view="withdraw"><span class="icon">↑</span> Withdraw</a>
+        <a href="#" class="nav-item" data-view="send"><span class="icon">⇄</span> Send Money</a>
+        <a href="#" class="nav-item" data-view="links"><span class="icon">⬡</span> Payment Links</a>
+        <a href="#" class="nav-item" data-view="airtime"><span class="icon">☎</span> Airtime & Data <span class="nav-soon">Soon</span></a>
+        <a href="#" class="nav-item" data-view="bills"><span class="icon">⚡</span> Bills <span class="nav-soon">Soon</span></a>
+
+        <div class="nav-section">Account</div>
+        <a href="#" class="nav-item" data-view="settings"><span class="icon">⚙</span> Settings</a>
+      </nav>
+      <div class="sidebar-footer">
+        <button type="button" class="btn-logout" id="logoutBtn">Sign out</button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+          <h1 class="page-title" id="pageTitle">Dashboard</h1>
+        </div>
+        <div class="topbar-right">
+          <span class="country-chip">🇺🇬 Uganda · UGX</span>
+          <button type="button" class="top-btn secondary" id="refreshBtn">Refresh</button>
+          <button type="button" class="top-btn" id="quickSendBtn">Send money</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <!-- ===== OVERVIEW ===== -->
+        <div class="view-panel active" id="view-overview">
+          <div class="welcome-banner">
+            <div>
+              <h1 id="welcomeTitle">Welcome back</h1>
+              <p id="welcomeSub">Here’s your savings and payment overview for Uganda.</p>
+            </div>
+            <div class="welcome-meta">
+              <div id="welcomeDate"></div>
+              <div id="welcomeTime"></div>
+            </div>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-card">
+              <div class="label">
+                Available balance
+                <button type="button" class="balance-toggle" id="toggleBalance" title="Show/hide">👁</button>
+              </div>
+              <div class="value" id="balanceValue">UGX 0</div>
+              <div class="sub" id="balanceSub">Personal wallet · No deposits yet</div>
+            </div>
+            <div class="stat-card">
+              <div class="label">Group savings</div>
+              <div class="value" id="groupBalanceValue">UGX 0</div>
+              <div class="sub" id="groupBalanceSub">No groups yet</div>
+            </div>
+            <div class="stat-card">
+              <div class="label">This month contributions</div>
+              <div class="value" id="monthContribValue">UGX 0</div>
+              <div class="sub" id="monthContribSub">Start saving to see activity</div>
+            </div>
+            <div class="stat-card">
+              <div class="label">Pending</div>
+              <div class="value" id="pendingValue">0</div>
+              <div class="sub">No pending transactions</div>
+            </div>
+          </div>
+
+          <div class="activity-row">
+            <div class="activity-card">
+              <div class="period" id="todayLabel">Today</div>
+              <h3>Today’s activity</h3>
+              <div class="activity-metrics">
+                <div><span>Transactions</span><strong id="todayTx">0</strong></div>
+                <div><span>Net amount</span><strong class="amt" id="todayNet">UGX 0</strong></div>
+              </div>
+            </div>
+            <div class="activity-card">
+              <div class="period">This week</div>
+              <h3>Weekly summary</h3>
+              <div class="activity-metrics">
+                <div><span>Transactions</span><strong id="weekTx">0</strong></div>
+                <div><span>Net amount</span><strong class="amt" id="weekNet">UGX 0</strong></div>
+              </div>
+            </div>
+            <div class="activity-card">
+              <div class="period">This month</div>
+              <h3>Monthly summary</h3>
+              <div class="activity-metrics">
+                <div><span>Transactions</span><strong id="monthTx">0</strong></div>
+                <div><span>Net amount</span><strong class="amt" id="monthNet">UGX 0</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-header">
+                <h2>Quick actions</h2>
+              </div>
+              <div class="panel-body">
+                <div class="quick-actions">
+                  <button type="button" class="qa-btn" data-view="deposit"><span class="qa-icon">↓</span> Deposit</button>
+                  <button type="button" class="qa-btn" data-view="withdraw"><span class="qa-icon">↑</span> Withdraw</button>
+                  <button type="button" class="qa-btn" data-action="send"><span class="qa-icon">⇄</span> Send</button>
+                  <button type="button" class="qa-btn" data-action="contribute"><span class="qa-icon">◎</span> Contribute</button>
+                  <button type="button" class="qa-btn" data-action="link"><span class="qa-icon">⬡</span> Payment link</button>
+                  <button type="button" class="qa-btn qa-soon" data-view="airtime"><span class="qa-icon">☎</span> Airtime <small>Soon</small></button>
+                  <button type="button" class="qa-btn qa-soon" data-view="bills"><span class="qa-icon">⚡</span> Bills <small>Soon</small></button>
+                  <button type="button" class="qa-btn" data-action="group"><span class="qa-icon">+</span> New group</button>
+                  <button type="button" class="qa-btn" data-action="goal"><span class="qa-icon">◇</span> New goal</button>
+                </div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-header">
+                <h2>My groups</h2>
+                <a href="#" data-view="groups">View all</a>
+              </div>
+              <div class="panel-body" id="overviewGroups">
+                <p class="empty-hint" id="groupsEmpty">You have not joined or created a group yet. Create a SACCO or savings group to start collecting contributions.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-header">
+                <h2>Recent transactions</h2>
+                <a href="#" data-view="transactions">See all</a>
+              </div>
+              <div class="panel-body" id="overviewTxBody">
+                <p class="empty-hint">No transactions yet. When you send, receive or contribute, they will appear here.</p>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-header">
+                <h2>Savings goals</h2>
+                <a href="#" data-view="goals">Manage</a>
+              </div>
+              <div class="panel-body" id="overviewGoals">
+                <p class="empty-hint">No savings goals yet. Set a target for school fees, emergency funds or land.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2-eq">
+            <div class="panel">
+              <div class="panel-header"><h2>Payment channels</h2></div>
+              <div class="panel-body">
+                <div class="method-grid">
+                  <div class="method-chip"><span class="m-dot"></span> MTN MoMo</div>
+                  <div class="method-chip"><span class="m-dot"></span> Airtel Money</div>
+                  <div class="method-chip"><span class="m-dot"></span> Bank transfer</div>
+                  <div class="method-chip"><span class="m-dot"></span> Payment links</div>
+                </div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-header"><h2>Bill payments</h2></div>
+              <div class="panel-body">
+                <div class="method-grid">
+                  <div class="method-chip method-soon"><span class="m-dot"></span> UMEME · Soon</div>
+                  <div class="method-chip method-soon"><span class="m-dot"></span> NWSC · Soon</div>
+                  <div class="method-chip method-soon"><span class="m-dot"></span> DSTV / GOTV · Soon</div>
+                  <div class="method-chip method-soon"><span class="m-dot"></span> Airtime & data · Soon</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== OTHER VIEWS (simplified professional placeholders with real structure) ===== -->
+        <div class="view-panel" id="view-transactions">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>All transactions</h2>
+              <button type="button" class="link top-btn secondary" style="padding:0.4rem 0.8rem;">Export CSV</button>
+            </div>
+            <div class="panel-body" style="padding:0;">
+              <table class="tx-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                    <th>Channel</th>
+                    <th>Status</th>
+                    <th>Amount (UGX)</th>
+                  </tr>
+                </thead>
+                <tbody id="allTxBody">
+                  <tr>
+                    <td colspan="6" style="text-align:center;color:var(--dash-muted);padding:2rem;">No transactions yet. Your history will appear after you save or move money.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="view-panel" id="view-groups">
+          <div class="stats-row" style="grid-template-columns: repeat(3, 1fr);">
+            <div class="stat-card">
+              <div class="label">Active groups</div>
+              <div class="value" id="groupsCount">0</div>
+              <div class="sub">Create your first group</div>
+            </div>
+            <div class="stat-card">
+              <div class="label">Total group balance</div>
+              <div class="value" id="groupsTotalBal">UGX 0</div>
+              <div class="sub">Combined wallets</div>
+            </div>
+            <div class="stat-card">
+              <div class="label">Members (all groups)</div>
+              <div class="value" id="groupsMembers">0</div>
+              <div class="sub">Across your groups</div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Your groups & SACCOs</h2>
+              <button type="button" class="top-btn" style="padding:0.4rem 0.9rem;" data-action="group">+ Create group</button>
+            </div>
+            <div class="panel-body" id="groupsListBody">
+              <p class="empty-hint">No groups yet. When you create or join a SACCO, it will show here with real balances after members contribute.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="view-panel" id="view-contributions">
+          <div class="placeholder-page">
+            <h2>Contributions</h2>
+            <p>Track monthly savings, share collection links with members, and see who has paid. Ideal for SACCOs and rotating savings groups.</p>
+            <button type="button" class="top-btn" data-action="contribute">Record contribution</button>
+          </div>
+        </div>
+
+        <div class="view-panel" id="view-goals">
+          <!-- Goal list -->
+          <div id="goalsListSection">
+            <div class="panel">
+              <div class="panel-header">
+                <h2>Savings goals</h2>
+                <button type="button" class="top-btn" style="padding:0.4rem 0.9rem;" id="startGoalWizardBtn">+ New goal</button>
+              </div>
+              <div class="panel-body" id="goalsListBody">
+                <p class="empty-hint">No goals yet. Create one with the wizard to set your target wealth and starting investment.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Goal wizard -->
+          <div id="goalWizardSection" style="display:none;">
+            <div class="panel">
+              <div class="panel-header">
+                <h2 id="wizardTitle">Set your wealth goal</h2>
+                <button type="button" class="top-btn secondary" style="padding:0.4rem 0.9rem;" id="cancelGoalWizardBtn">Cancel</button>
+              </div>
+              <div class="panel-body">
+                <div class="wizard-steps" id="wizardStepsIndicator">
+                  <span class="w-step active" data-step="1">1 · Years</span>
+                  <span class="w-step" data-step="2">2 · Start amount</span>
+                  <span class="w-step" data-step="3">3 · Review</span>
+                </div>
+
+                <!-- Step 1: Years -->
+                <div class="wizard-pane" id="wizardStep1">
+                  <p class="wizard-q">Over how many years do you plan to build up your target wealth?</p>
+                  <div class="wizard-options" id="yearsOptions">
+                    <label class="wizard-opt"><input type="radio" name="goalYears" value="10" /><span>10 years</span></label>
+                    <label class="wizard-opt"><input type="radio" name="goalYears" value="15" /><span>15 years</span></label>
+                    <label class="wizard-opt"><input type="radio" name="goalYears" value="20" /><span>20 years</span></label>
+                    <label class="wizard-opt"><input type="radio" name="goalYears" value="other" /><span>Other</span></label>
+                  </div>
+                  <div class="form-group" id="yearsOtherWrap" style="display:none;margin-top:1rem;max-width:220px;">
+                    <label for="goalYearsOther">Number of years</label>
+                    <input type="number" id="goalYearsOther" min="1" max="50" placeholder="e.g. 25" />
+                  </div>
+                  <div class="wizard-nav">
+                    <button type="button" class="top-btn" id="wizardNext1">Continue</button>
+                  </div>
+                </div>
+
+                <!-- Step 2: Initial investment -->
+                <div class="wizard-pane" id="wizardStep2" style="display:none;">
+                  <p class="wizard-q">How much money are you able to start investing in your wealth goal?</p>
+                  <div class="wizard-options" id="startOptions">
+                    <label class="wizard-opt"><input type="radio" name="goalStart" value="2000000" /><span>UGX 2,000,000</span></label>
+                    <label class="wizard-opt"><input type="radio" name="goalStart" value="5000000" /><span>UGX 5,000,000</span></label>
+                    <label class="wizard-opt"><input type="radio" name="goalStart" value="10000000" /><span>UGX 10,000,000</span></label>
+                    <label class="wizard-opt"><input type="radio" name="goalStart" value="other" /><span>Other</span></label>
+                  </div>
+                  <div class="form-group" id="startOtherWrap" style="display:none;margin-top:1rem;max-width:280px;">
+                    <label for="goalStartOther">Amount (UGX)</label>
+                    <input type="number" id="goalStartOther" min="1000" step="1000" placeholder="e.g. 3000000" />
+                  </div>
+                  <div class="wizard-nav">
+                    <button type="button" class="top-btn secondary" id="wizardBack2">Back</button>
+                    <button type="button" class="top-btn" id="wizardNext2">Continue</button>
+                  </div>
+                </div>
+
+                <!-- Step 3: Review -->
+                <div class="wizard-pane" id="wizardStep3" style="display:none;">
+                  <p class="wizard-q" id="wizardReviewIntro">Well done. Setting targets helps you see the path to success. You can update targets at any time.</p>
+                  <div class="review-card">
+                    <div class="review-row">
+                      <span>Investment Target</span>
+                      <strong id="reviewTarget">—</strong>
+                    </div>
+                    <div class="review-row">
+                      <span>Time Horizon</span>
+                      <strong id="reviewYears">—</strong>
+                    </div>
+                    <div class="review-row">
+                      <span>Initial Investment</span>
+                      <strong id="reviewStart">—</strong>
+                    </div>
+                  </div>
+                  <div class="form-group" style="margin-top:1.25rem;max-width:360px;">
+                    <label for="goalNameInput">Goal name (optional)</label>
+                    <input type="text" id="goalNameInput" placeholder="e.g. Retirement fund, Land, Business" />
+                  </div>
+                  <div class="wizard-nav">
+                    <button type="button" class="top-btn secondary" id="wizardBack3">Back</button>
+                    <button type="button" class="top-btn" id="wizardSaveGoal">Save Goal Targets</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="view-panel" id="view-members">
+          <div class="placeholder-page">
+            <h2>Members</h2>
+            <p>Invite members by phone, assign roles (chairperson, treasurer, member), and control who can disburse group funds.</p>
+            <button type="button" class="top-btn">Invite member</button>
+          </div>
+        </div>
+
+        
+        <div class="view-panel" id="view-deposit">
+          <div class="panel">
+            <div class="panel-header"><h2>Deposit money</h2></div>
+            <div class="panel-body">
+              <p class="empty-hint" style="margin-bottom:1rem;">
+                Pay with MTN or Airtel. A <strong>7% fee</strong> applies — e.g. pay UGX 10,000 → <strong>UGX 9,300</strong> credited after successful payment.
+              </p>
+              <div id="depositMsg" class="settings-msg" style="display:none;"></div>
+              <form id="depositForm" class="settings-form">
+                <div class="settings-grid">
+                  <div class="form-group">
+                    <label for="depPhone">Phone (MTN / Airtel)</label>
+                    <input type="tel" id="depPhone" required placeholder="+256 7XX XXX XXX" />
+                  </div>
+                  <div class="form-group">
+                    <label for="depAmount">Amount to pay (UGX)</label>
+                    <input type="number" id="depAmount" required min="500" step="100" placeholder="e.g. 10000" />
+                  </div>
+                </div>
+                <p class="empty-hint" id="depFeePreview" style="margin:0.75rem 0 1rem;"></p>
+                <button type="submit" class="top-btn" id="depSubmit">Pay with mobile money</button>
+              </form>
+              <div style="margin-top:1.5rem;">
+                <h3 style="font-family:var(--display);font-size:1rem;margin-bottom:0.75rem;">Recent deposits</h3>
+                <div id="depositHistory" class="empty-hint">No deposits yet.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="view-panel" id="view-withdraw">
+          <div class="panel">
+            <div class="panel-header"><h2>Withdraw to mobile money</h2></div>
+            <div class="panel-body">
+              <p class="empty-hint" style="margin-bottom:1rem;">
+                A <strong>10% fee</strong> applies — e.g. withdraw UGX 10,000 from wallet → <strong>UGX 9,000</strong> sent to your phone.
+              </p>
+              <div id="withdrawMsg" class="settings-msg" style="display:none;"></div>
+              <form id="withdrawForm" class="settings-form">
+                <div class="settings-grid">
+                  <div class="form-group">
+                    <label for="wdPhone">Phone to receive</label>
+                    <input type="tel" id="wdPhone" required placeholder="+256 7XX XXX XXX" />
+                  </div>
+                  <div class="form-group">
+                    <label for="wdAmount">Amount from wallet (UGX)</label>
+                    <input type="number" id="wdAmount" required min="500" step="100" placeholder="e.g. 10000" />
+                  </div>
+                </div>
+                <p class="empty-hint" id="wdFeePreview" style="margin:0.75rem 0 1rem;"></p>
+                <button type="submit" class="top-btn" id="wdSubmit">Withdraw</button>
+              </form>
+              <div style="margin-top:1.5rem;">
+                <h3 style="font-family:var(--display);font-size:1rem;margin-bottom:0.75rem;">Recent withdrawals</h3>
+                <div id="withdrawHistory" class="empty-hint">No withdrawals yet.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="view-panel" id="view-send">
+          <div class="placeholder-page">
+            <h2>Send money</h2>
+            <p>Send to MTN, Airtel or any of 26+ Ugandan banks. Account name verification before payout.</p>
+            <button type="button" class="top-btn" data-action="send">New transfer</button>
+          </div>
+        </div>
+
+        <div class="view-panel" id="view-links">
+          <div class="placeholder-page">
+            <h2>Payment links</h2>
+            <p>Create branded links for school fees, invoices, donations or group collections. Share via WhatsApp or SMS.</p>
+            <button type="button" class="top-btn" data-action="link">Create link</button>
+          </div>
+        </div>
+
+        <div class="view-panel" id="view-airtime">
+          <div class="placeholder-page">
+            <div class="coming-soon-badge">Coming soon</div>
+            <h2>Airtime & data</h2>
+            <p>Top up MTN or Airtel for yourself, family or field agents will be available here soon. Charged from your Mobipay balance.</p>
+          </div>
+        </div>
+
+        <div class="view-panel" id="view-bills">
+          <div class="placeholder-page">
+            <div class="coming-soon-badge">Coming soon</div>
+            <h2>Bills — UMEME, NWSC & more</h2>
+            <p>Pay electricity (UMEME), water (NWSC) and TV subscriptions from one wallet. This service is coming soon.</p>
+          </div>
+        </div>
+
+        <div class="view-panel" id="view-statements">
+          <div class="placeholder-page">
+            <h2>Account statements</h2>
+            <p>Download monthly statements for personal or group wallets. Useful for SACCO meetings and audits.</p>
+            <button type="button" class="top-btn">Download statement</button>
+          </div>
+        </div>
+
+        <div class="view-panel" id="view-settings">
+          <div class="panel">
+            <div class="panel-header"><h2>Profile & settings</h2></div>
+            <div class="panel-body">
+              <div id="settingsMsg" class="settings-msg" style="display:none;"></div>
+
+              <div class="settings-avatar-row">
+                <div class="settings-avatar-wrap">
+                  <img id="settingsAvatarImg" alt="" style="display:none;" />
+                  <div class="group-av settings-av-fallback" id="settingsAv">—</div>
+                </div>
+                <div>
+                  <p class="settings-label">Profile photo</p>
+                  <p class="empty-hint" style="margin-bottom:0.5rem;">JPG or PNG, max about 1MB. Stored on this device only.</p>
+                  <input type="file" id="avatarInput" accept="image/jpeg,image/png,image/webp" />
+                  <button type="button" class="top-btn secondary" id="removeAvatarBtn" style="margin-top:0.5rem;padding:0.35rem 0.75rem;display:none;">Remove photo</button>
+                </div>
+              </div>
+
+              <form id="settingsForm" class="settings-form">
+                <div class="settings-grid">
+                  <div class="form-group">
+                    <label for="setFirstName">First name</label>
+                    <input type="text" id="setFirstName" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="setLastName">Last name</label>
+                    <input type="text" id="setLastName" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="setPhone">Phone (Uganda)</label>
+                    <input type="tel" id="setPhone" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="setEmail">Email</label>
+                    <input type="email" id="setEmail" placeholder="optional" />
+                  </div>
+                  <div class="form-group" id="setGroupWrap" style="display:none;">
+                    <label for="setGroupName">Group / SACCO name</label>
+                    <input type="text" id="setGroupName" />
+                  </div>
+                  <div class="form-group" style="grid-column:1/-1;">
+                    <label for="setBio">Short bio</label>
+                    <input type="text" id="setBio" maxlength="200" placeholder="e.g. Treasurer at Kampala Savings Circle" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setPassword">New password</label>
+                    <input type="password" id="setPassword" placeholder="Leave blank to keep current" minlength="8" autocomplete="new-password" />
+                  </div>
+                  <div class="form-group">
+                    <label>Account type</label>
+                    <input type="text" id="setAccountType" readonly style="background:var(--dash-bg);color:var(--dash-muted);" />
+                  </div>
+                </div>
+                <div style="margin-top:1.25rem;display:flex;gap:0.75rem;flex-wrap:wrap;">
+                  <button type="submit" class="top-btn">Save changes</button>
+                  <button type="button" class="top-btn secondary" id="settingsReset">Reset form</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Simple action modal -->
+  <div class="modal-overlay" id="actionModal">
+    <div class="modal">
+      <h3 id="modalTitle">Action</h3>
+      <p id="modalDesc">Demo only — no real money moves.</p>
+      <div class="form-group">
+        <label for="modalPhone">Phone / account</label>
+        <input type="text" id="modalPhone" placeholder="+256 7XX XXX XXX" />
+      </div>
+      <div class="form-group">
+        <label for="modalAmount">Amount (UGX)</label>
+        <input type="number" id="modalAmount" placeholder="e.g. 50000" min="500" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-cancel" id="modalCancel">Cancel</button>
+        <button type="button" class="btn btn-confirm" id="modalConfirm">Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/payments.js"></script>
+  <script src="../js/goals.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

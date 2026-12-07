@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create account — Mobipay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <aside class="auth-brand">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">M</span>
+        <span class="logo-text">Mobipay</span>
+      </a>
+      <div class="brand-content">
+        <h1>Start saving & paying the simple way</h1>
+        <p>Join individuals and savings groups across Uganda using Mobipay for mobile money, banks, and group contributions.</p>
+        <ul class="brand-points">
+          <li><span>✓</span> Free to open · no setup fees</li>
+          <li><span>✓</span> Personal wallet + group wallets</li>
+          <li><span>✓</span> MTN, Airtel, 26+ banks</li>
+        </ul>
+      </div>
+      <p class="brand-footer">© 2026 Mobipay · Made for Uganda</p>
+    </aside>
+
+    <div class="auth-form-wrap">
+      <div class="auth-card">
+        <h2>Create account</h2>
+        <p class="sub">Takes less than a minute. You’ll go straight to your dashboard.</p>
+
+        <div class="form-error" id="formError"></div>
+
+        <form id="registerForm" novalidate>
+          <p style="font-size:0.875rem;font-weight:600;margin-bottom:0.5rem;">Account type</p>
+          <div class="account-type">
+            <input type="radio" name="accountType" id="typeIndividual" value="individual" checked />
+            <label for="typeIndividual">Individual<span>Personal wallet</span></label>
+            <input type="radio" name="accountType" id="typeGroup" value="group" />
+            <label for="typeGroup">SACCO / Group<span>Shared savings</span></label>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First name</label>
+              <input type="text" id="firstName" name="firstName" placeholder="e.g. Aisha" required autocomplete="given-name" />
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last name</label>
+              <input type="text" id="lastName" name="lastName" placeholder="e.g. Nalwanga" required autocomplete="family-name" />
+            </div>
+          </div>
+
+          <div class="form-group" id="groupNameGroup" style="display:none;">
+            <label for="groupName">Group / SACCO name</label>
+            <input type="text" id="groupName" name="groupName" placeholder="e.g. Kampala Savings Circle" />
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone number (Uganda)</label>
+            <input type="tel" id="phone" name="phone" placeholder="+256 7XX XXX XXX" required autocomplete="tel" />
+            <p class="form-hint">Used for MTN / Airtel and login</p>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email (optional)</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" />
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="At least 8 characters" required minlength="8" autocomplete="new-password" />
+          </div>
+
+          <div class="form-check">
+            <input type="checkbox" id="terms" name="terms" required />
+            <label for="terms">I agree to the <a href="#">Terms</a> and <a href="#">Privacy Policy</a></label>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Create free account</button>
+        </form>
+
+        <p class="auth-switch">
+          Already have an account? <a href="login.html">Sign in</a>
+        </p>
+      </div>
+    </div>
+  </div>
+  <script src="js/auth.js"></script>
+  <script>
+    // Toggle group name field
+    document.querySelectorAll('input[name="accountType"]').forEach(function (radio) {
+      radio.addEventListener("change", function () {
+        document.getElementById("groupNameGroup").style.display =
+          this.value === "group" ? "block" : "none";
+      });
+    });
+
+    document.getElementById("registerForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var type = document.querySelector('input[name="accountType"]:checked').value;
+      MobipayAuth.register({
+        firstName: document.getElementById("firstName").value.trim(),
+        lastName: document.getElementById("lastName").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        password: document.getElementById("password").value,
+        accountType: type,
+        groupName: document.getElementById("groupName").value.trim(),
+        terms: document.getElementById("terms").checked,
+        errorEl: document.getElementById("formError")
+      });
+    });
+  </script>
+</body>
+</html>
